@@ -1,9 +1,16 @@
 {
   "version": 1,
-  "generated_at": "2026-12-04T06:56:56.678504+00:00",
+  "generated_at": "2026-12-04T13:00:03.430069+00:00",
   "method": "literal_pdf_text_matching",
   "description": "학습안내의 표현을 확인한 뒤 기존 활동으로 연결하는 규칙 기반 추천. 교과서 원문 또는 성취기준 검증이 아닙니다.",
   "weeks": {
+    "2026-12-07": {
+      "status": "ok",
+      "source_pdf": "weekly-data/2026-12-07/original.pdf",
+      "recommendations": [],
+      "message": null,
+      "source_title": "1학년 12월 7일 - 12월 11일(17주)"
+    },
     "2026-11-30": {
       "status": "ok",
       "source_pdf": "weekly-data/2026-11-30/original.pdf",
