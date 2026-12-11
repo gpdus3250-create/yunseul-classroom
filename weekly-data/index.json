@@ -1,8 +1,17 @@
 {
-  "status": "error",
-  "checked_at": "2026-12-11T01:00:16.801937+00:00",
+  "status": "ok",
+  "checked_at": "2026-12-11T07:26:41.041681+00:00",
   "board_url": "https://yunseul.icees.kr/boardCnts/list.do?boardID=317890&m=020901&s=yunseul",
   "items": [
+    {
+      "week": "2026-12-14",
+      "title": "1학년 12월 14일 - 12월 18일(18주)",
+      "source_url": "https://yunseul.icees.kr/boardCnts/updateCnt.do?action=view&boardID=317890&boardSeq=34426156&lev=0&m=020901&viewBoardID=317890",
+      "preview_url": "weekly-data/2026-12-14/original.pdf",
+      "preview_type": "pdf",
+      "filename": "original.pdf",
+      "note": null
+    },
     {
       "week": "2026-12-07",
       "title": "1학년 12월 7일 - 12월 11일(17주)",
@@ -94,5 +103,5 @@
       "note": null
     }
   ],
-  "message": "공개 게시판에서 날짜 및 링크가 확인되는 1학년 게시글을 찾지 못했습니다."
+  "message": null
 }
