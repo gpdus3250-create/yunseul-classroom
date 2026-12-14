@@ -171,11 +171,12 @@ async function play4Teams(browser,kind,questionsPerChild){
           'Result card is cut off: '+JSON.stringify(visibility));
       }
       if(kind==='boss'){
-        const boss=await page.evaluate(()=>({hp:adventure.bossHp,max:adventure.bossMax,justWon:adventure.justWonBoss,solved:adventure.solved,points:adventure.lanes.reduce((n,l)=>n+l.points,0)}));
+        const boss=await page.evaluate(()=>({hp:adventure.bossHp,max:adventure.bossMax,justWon:adventure.justWonBoss,solved:adventure.solved,stageSolved:adventure.stageSolved,points:adventure.lanes.reduce((n,l)=>n+l.points,0)}));
         const hud=page.locator('.ad-boss-hud'),progress=hud.locator('.ad-boss-meter');
         assert(await hud.isVisible(),'Boss HP must remain visible during answer reveal');
-        const remaining=Math.max(0,boss.max-boss.solved);
-        assert.equal(boss.hp,Math.max(1,remaining),'final shield must remain until the last turn finishes');
+        // 54: 단계마다 새 보스. 마지막 방어막은 그 단계 선수들이 끝날 때까지 남는다
+        const remaining=Math.max(0,boss.max-boss.stageSolved);
+        assert.equal(boss.hp,Math.max(1,remaining),'final shield must remain until the stage finishes');
         assert.equal(boss.justWon,false,'early victory');
         assert.equal(boss.points,boss.solved,'sum of team points must equal shared damage');
         assert.equal(Number(await progress.getAttribute('aria-valuenow')),boss.hp,'Boss progress meter must reflect shield and damage');
@@ -188,9 +189,9 @@ async function play4Teams(browser,kind,questionsPerChild){
       await page.waitForFunction(()=>phase==='ready'||phase==='play'||phase==='boss-clear'||phase==='done',{timeout:16000});
       const next=await page.evaluate(()=>phase);
       if(next==='boss-clear'){
-        bossCleared=true;
-        assert(await page.evaluate(()=>adRosterComplete()),'no victory screen before every student participates');
-        assert.equal(await page.evaluate(()=>adventure.bossHp),0,'final attack must remove final shield');
+        const rec=await page.evaluate(()=>({...adventure.lastBossCleared,stage:adventure.stage,stages:adventure.stageEnds.length,complete:adRosterComplete(),hp:adventure.bossHp}));
+        if(rec.win){bossCleared=true;assert.equal(rec.hp,0,'final attack must remove final shield')}
+        if(rec.stage===rec.stages-1)assert(rec.complete,'no final result screen before every student participates');
         assert(await page.locator('.boss-cleared-next').isVisible(),'boss defeat should show results button');
         await visibleAndClickable(page.locator('.boss-cleared-next'),'boss next');
         await page.locator('.boss-cleared-next').click();
@@ -301,7 +302,7 @@ async function auditTouchBottomPlacement(browser) {
   const page=await browser.newPage({viewport:{width:1884,height}});
   try {
    await setup(page,'boss',1);
-   assert((await page.locator('.ad-boss-need').innerText()).includes('정답 6개'),'8 students x 1 question requires 6 correct answers');
+   assert((await page.locator('.ad-boss-need').innerText()).includes('정답 3개'),'54: 8 students x 1 question = 2 stages, first stage needs 3 correct answers');
    const bossHud=page.locator('.ad-boss-hud');
    assert(await bossHud.isVisible(),'Boss HP bar missing on classroom screen');
    const pos=await bossHud.evaluate(el=>{const r=el.getBoundingClientRect();return {top:r.top,bottom:r.bottom,height:innerHeight,width:r.width}});
@@ -357,25 +358,29 @@ async function auditClassRaid(browser){
    await page.locator('.ad-count-custom select').selectOption('2');
    await page.locator('.ad-launch').click();
    const report=await page.evaluate(success=>{
-    const target=adventure.bossMax;let early=false,scoreMismatch=false,shieldReached=false,steps=0;
-    while(phase!=='done'&&phase!=='boss-clear'&&steps++<50){
+    const target=adventure.bossMax,stages=adventure.stageEnds.length;let early=false,scoreMismatch=false,shieldReached=false,steps=0,clears=0;
+    while(phase!=='done'&&steps++<80){
+     if(phase==='boss-clear'){clears++;adContinueAfterBoss();continue}
      phase='play';
      const active=adventure.lanes.map((l,i)=>l.turnName===null?-1:i).filter(i=>i>=0);
      if(!active.length)throw Error('no active players');
      for(const i of active){adventure.lanes[i].correct=success;adSubmit(i)}
      clearTimeout(revealTimer);
-     if(adventure.defeats||adventure.bossHp<1||adventure.justWonBoss)early=true;
-     if(adventure.solved>=target&&adventure.bossHp===1)shieldReached=true;
+     if(adventure.bossHp<1||adventure.justWonBoss)early=true;
+     if(adventure.stageSolved>=adventure.bossMax&&adventure.bossHp===1)shieldReached=true;
      if(adventure.lanes.reduce((n,l)=>n+l.points,0)!==adventure.solved)scoreMismatch=true;
      adNext();
     }
-    return {target,early,scoreMismatch,shieldReached,phase,attendance:adAttendance(),attempted:adventure.attempted,solved:adventure.solved,hp:adventure.bossHp,defeats:adventure.defeats,points:adventure.lanes.map(l=>l.points)};
+    return {target,stages,clears,results:adventure.stageResults.map(r=>r.win),early,scoreMismatch,shieldReached,phase,attendance:adAttendance(),attempted:adventure.attempted,solved:adventure.solved,hp:adventure.bossHp,defeats:adventure.defeats,points:adventure.lanes.map(l=>l.points)};
    },success);
-   assert.equal(report.target,36);assert.equal(report.attempted,48); // 53: 인원 적은 팀도 최대 인원 팀과 같은 횟수(6명×2문제)assert.deepEqual(report.attendance,{all:21,done:21});
+   // 54: 21명·4팀·2문제 → 선수 교대 6번을 5단계로 (첫 단계 8명 16문제 → 목표 12, 나머지 4명 8문제 → 목표 6)
+   assert.equal(report.target,12);assert.equal(report.stages,5);assert.equal(report.clears,5);assert.equal(report.attempted,48); // 53: 인원 적은 팀도 최대 인원 팀과 같은 횟수(6명×2문제)
+   assert.deepEqual(report.attendance,{all:21,done:21});
    assert.equal(report.early,false);assert.equal(report.scoreMismatch,false);
-   assert.equal(report.phase,success?'boss-clear':'done');assert.equal(report.defeats,success?1:0);
-   assert.equal(report.solved,success?48:0);assert.equal(report.hp,success?0:36);
-   if(success){assert(report.shieldReached);await page.locator('.boss-cleared-next').click()}
+   assert.equal(report.phase,'done');assert.equal(report.defeats,success?5:0);
+   assert.deepEqual(report.results,Array(5).fill(success));
+   assert.equal(report.solved,success?48:0);
+   if(success)assert(report.shieldReached);
    assert(await page.locator('.ad-raid-result').isVisible());
    assert((await page.locator('.ad-raid-result').innerText()).includes(success?'성공':'못 미쳤'));
    assert.equal(await page.locator('.ad-endteam').count(),4);
