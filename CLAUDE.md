@@ -43,8 +43,13 @@ node scripts/dictation_voice_s1.cjs
 
 ## 배포
 
-- 작업 결과는 브랜치로 올리고 PR을 만든다. 선생님이 PR을 Merge하면 `main`에 반영되고, GitHub Actions의 **Publish classroom playground**가 검사 후 Pages에 배포한다.
-- Merge 전에는 수업 화면에 아직 반영되지 않았다는 점을 분명히 알린다.
+- **검사가 다 통과하면 Claude가 직접 합치고 배포까지 확인한다.** 선생님에게 Merge를 부탁하지 않는다.
+  1. 작업 결과를 브랜치로 올리고 PR을 만든다.
+  2. 위의 검사 6개가 모두 통과하고, 그 브랜치에서 GitHub Actions의 **Simulate dictation student gameplay in real Chromium**이 돌았다면 그 검사도 성공한 것을 확인한다. (이 작업 공간의 크로미움은 글꼴이 달라서, 낮은 화면 하단 버튼 검사가 로컬에서만 실패할 수 있다. 판정은 GitHub Actions 결과로 한다.)
+  3. 모두 통과하면 Claude가 PR을 직접 Merge한다. 하나라도 실패하면 Merge하지 않고 고친 뒤 다시 검사한다.
+  4. Merge 후 해당 커밋의 **Publish classroom playground**(검사 + Pages 배포)가 성공했는지 끝까지 확인한 뒤에 배포 완료를 알린다.
+- 단, 아래 경우에는 Merge 전에 선생님 확인을 받는다: 팀원이 차례로 참여하는 새 게임 방식처럼 미리보기 승인이 필요한 변경, 선생님이 "미리보기만" 또는 "아직 올리지 마"라고 한 경우.
+- 배포 완료 전에는 수업 화면에 아직 반영되지 않았다는 점을 분명히 알린다.
 - 완료 안내에는 수업용 주소를 먼저 적는다: https://gpdus3250-create.github.io/yunseul-classroom/dictation/
 - `dictation/AGENTS.md`에 나오는 ChatGPT 편집본(Sites 프로젝트)은 Claude Code에서 수정할 수 없다. 편집본 버전을 맞춰야 하는 변경이면 그 사실을 알리고, 편집본에 반영할 내용을 짧게 정리해 준다.
 
