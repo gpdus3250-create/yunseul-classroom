@@ -2095,6 +2095,8 @@ function syncStudioFromPaper(resetPage=false){
  if(resetPage)studioIndex=0;
 }
 function unifiedStudentTitle(v){studio.title=String(v||'').slice(0,55);studioQueuePreview()}
+function unifiedStudentInfo(v){studio.info=String(v||'').slice(0,80);studioQueuePreview()}
+function studioInfoText(){return studio.info.trim()?studio.info:''}
 function unifiedExamBundle(){
  const p=examPaper;
  if(!p?.items?.length)return `<div class="ux-empty"><span class="ux-empty-icon">📝</span><div><b>아직 만든 시험이 없어요</b><span>급수를 선택한 뒤 <strong>시험 세트 만들기</strong>를 누르면 세 가지 결과물이 한 번에 준비돼요.</span></div></div>`;
@@ -2127,6 +2129,7 @@ function unifiedExamBundle(){
    <div class="unified-paper">
     <div class="studio-card"><h2>학습지 모양 설정</h2><div class="studio-grid">
      <label class="studio-field full">학습지 제목<input maxlength="55" value="${esc(studio.title)}" oninput="unifiedStudentTitle(this.value)" placeholder="예: 우리반 받아쓰기"></label>
+     <label class="studio-field full">학교·반·번호·이름 줄<input maxlength="80" value="${esc(studio.info)}" oninput="unifiedStudentInfo(this.value)" placeholder="예: 윤슬초등학교 1학년 (  )반 (  )번 이름 (        )"></label>
      <label class="studio-field">모양<select onchange="studioSet('kind',this.value)"><option value="compact" ${studio.kind==='compact'?'selected':''}>📒 촘촘한 공책형</option><option value="grid" ${studio.kind==='grid'?'selected':''}>▦ 격자형</option><option value="underline" ${studio.kind==='underline'?'selected':''}>▱ 밑줄형</option></select></label>
      <label class="studio-field">한 줄 칸 수<select onchange="studioSet('cols',Number(this.value))">${[10,12,14,16].map(n=>`<option value="${n}" ${studio.cols===n?'selected':''}>${n}칸</option>`).join('')}</select></label>
      <label class="studio-field">칸 크기<select id="studioCellSelect" onchange="studioSet('cell',Number(this.value))">${studioCellOptions()}</select><small class="studio-desc">선택한 크기대로 출력 · 현재 <span id="studioActualCell">${studioCell().toFixed(1)}</span>mm</small></label>
@@ -2776,7 +2779,8 @@ function start(mode){if(mode==='multi'){startAdventure();return}originalStart(mo
 // ==================== 17.0 학습지 제작실 ====================
 // ACE AI 받아쓰기의 격자·밑줄·실시간 미리보기 작업 흐름을 참고한 별도 제작 도구.
 // 확정 시험지 examPaper는 읽기 전용으로 복사해 오며 절대 수정하지 않는다.
-const studio={items:[],source:'',title:'우리반 받아쓰기',date:'',kind:'compact',cols:16,cell:10.8,
+const STUDIO_INFO_DEFAULT='윤슬초등학교 1학년 (        )반 (        )번  이름 (                            )';
+const studio={items:[],source:'',title:'우리반 받아쓰기',info:STUDIO_INFO_DEFAULT,date:'',kind:'compact',cols:16,cell:10.8,
  gap:6,charShift:0,practice:1,tracing:true,showDate:true,showArt:false,signature:false};
 let studioPages=[],studioIndex=0,studioDirtyTimer=null,studioStatus='';
 function studioEnsure(){
@@ -3001,9 +3005,9 @@ function studioDrawCompactPages(){
   const {canvas,ctx}=pdfPageCanvas();
   ctx.fillStyle='#ffffff';ctx.fillRect(0,0,210,297);
   const safeTitle=(studio.title.trim().slice(0,40)||'우리반 받아쓰기');
-  pdfFill(ctx,safeTitle,105,15,7.4,'#2f3a52',850,'center');
-  if(studio.showDate){const date=studio.date||new Date().toLocaleDateString('ko-KR',{timeZone:'Asia/Seoul',year:'numeric',month:'long',day:'numeric'});pdfFill(ctx,date,x0,22.5,3.8,'#5b6478',500,'left')}
-  pdfFill(ctx,'이름: (              )',x0+gridW,22.5,3.8,'#3b465d',600,'right');
+  pdfFill(ctx,safeTitle,105,13.5,7.4,'#2f3a52',850,'center');
+  if(studio.showDate){const date=studio.date||new Date().toLocaleDateString('ko-KR',{timeZone:'Asia/Seoul',year:'numeric',month:'long',day:'numeric'});pdfFill(ctx,date,x0,22.5,3.6,'#5b6478',500,'left')}
+  pdfFill(ctx,studioInfoText(),x0+gridW,22.5,4.3,'#2f3a52',650,'right');
   if(parts.length>1)pdfFill(ctx,`${pageIndex+1} / ${parts.length}`,105,291,2.8,'#8b93a4',500,'center');
   let y=27;const yStart=y;
   for(const chunk of parts[pageIndex]){
@@ -3039,7 +3043,7 @@ function studioDrawPages(){
   const safeTitle=(studio.title.trim().slice(0,40)||'우리반 받아쓰기');
   pdfFill(ctx,safeTitle,105,20,11.2,'#3b465d',850,'center');
   if(studio.showDate){const date=studio.date||new Date().toLocaleDateString('ko-KR',{timeZone:'Asia/Seoul',year:'numeric',month:'long',day:'numeric'});pdfFill(ctx,date,12,32,4.8,'#5b6478',500,'left')}
-  pdfFill(ctx,'이름:______________',198,32,4.8,'#5b6478',500,'right');
+  pdfFill(ctx,studioInfoText(),198,32,4.8,'#5b6478',500,'right');
   ctx.save();ctx.strokeStyle='#c3c9d4';ctx.lineWidth=.45;ctx.setLineDash([2.1,1.8]);ctx.beginPath();ctx.moveTo(12,37);ctx.lineTo(198,37);ctx.stroke();ctx.restore();
   let y=45;
   for(const chunk of parts[pageIndex]){
