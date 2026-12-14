@@ -1,0 +1,47 @@
+name: Regenerate MeloTTS exam number clips
+on:
+  workflow_dispatch:
+permissions:
+  contents: write
+  actions: write
+jobs:
+  regen:
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.10'
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+      - run: sudo apt-get update && sudo apt-get install -y ffmpeg
+      - name: Install MeloTTS
+        run: |
+          python -m pip install --upgrade pip
+          python -m pip install git+https://github.com/myshell-ai/MeloTTS.git
+          python -m unidic download
+      - name: Regenerate n01-n30 only
+        run: python dictation/tools/regen_melo_numbers.py
+      - name: Check protected voices and site
+        run: |
+          test "$(git status --porcelain | grep -v 'dictation/voice/MELO/n[0-3][0-9].mp3' | wc -l)" = "0"
+          node scripts/dictation_voice_lock.cjs
+          node scripts/dictation_voice_lock38.cjs
+          node scripts/dictation_voice_s1.cjs
+          node scripts/dictation_smoke.cjs
+      - name: Commit regenerated number clips
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add dictation/voice/MELO/n*.mp3
+          if ! git diff --cached --quiet; then
+            git commit -m "MeloTTS 시험 번호 음성을 [일 번]처럼 다시 생성"
+            git pull --rebase origin main
+            git push origin HEAD:main
+          fi
+      - name: Trigger GitHub Pages deployment
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh workflow run publish.yml --ref main
