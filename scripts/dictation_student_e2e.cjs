@@ -7,7 +7,7 @@ const assert = require('node:assert/strict');
 
 const SITE = process.env.DICTATION_E2E_URL || 'http://127.0.0.1:8765/';
 const sourceHtml=require('node:fs').readFileSync(require('node:path').join(__dirname,'..','dictation','index.html'),'utf8');
-const EXPECTED_VERSION=sourceHtml.match(/const APP_VERSION='(\d+\.\d+)'/)?.[1];
+const EXPECTED_VERSION=sourceHtml.match(/const APP_VERSION='(\d+(?:\.\d+)?)'/)?.[1];
 assert(EXPECTED_VERSION,'APP_VERSION must be declared in app source');
 const pause = ms => new Promise(r => setTimeout(r, ms));
 const log = (...msg) => console.log('[학생 플레이]', ...msg);
