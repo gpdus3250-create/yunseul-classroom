@@ -371,10 +371,10 @@ async function auditClassRaid(browser){
     }
     return {target,early,scoreMismatch,shieldReached,phase,attendance:adAttendance(),attempted:adventure.attempted,solved:adventure.solved,hp:adventure.bossHp,defeats:adventure.defeats,points:adventure.lanes.map(l=>l.points)};
    },success);
-   assert.equal(report.target,32);assert.equal(report.attempted,42);assert.deepEqual(report.attendance,{all:21,done:21});
+   assert.equal(report.target,36);assert.equal(report.attempted,48); // 53: 인원 적은 팀도 최대 인원 팀과 같은 횟수(6명×2문제)assert.deepEqual(report.attendance,{all:21,done:21});
    assert.equal(report.early,false);assert.equal(report.scoreMismatch,false);
    assert.equal(report.phase,success?'boss-clear':'done');assert.equal(report.defeats,success?1:0);
-   assert.equal(report.solved,success?42:0);assert.equal(report.hp,success?0:32);
+   assert.equal(report.solved,success?48:0);assert.equal(report.hp,success?0:36);
    if(success){assert(report.shieldReached);await page.locator('.boss-cleared-next').click()}
    assert(await page.locator('.ad-raid-result').isVisible());
    assert((await page.locator('.ad-raid-result').innerText()).includes(success?'성공':'못 미쳤'));
