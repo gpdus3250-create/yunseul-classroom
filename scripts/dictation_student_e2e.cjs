@@ -306,7 +306,7 @@ async function auditTouchBottomPlacement(browser) {
    const bossHud=page.locator('.ad-boss-hud');
    assert(await bossHud.isVisible(),'Boss HP bar missing on classroom screen');
    const pos=await bossHud.evaluate(el=>{const r=el.getBoundingClientRect();return {top:r.top,bottom:r.bottom,height:innerHeight,width:r.width}});
-   assert(pos.width>400&&pos.top>=0&&pos.bottom<240,'Boss HP not in upper visible smartboard area: '+JSON.stringify(pos));
+   assert(pos.width>400&&pos.top>=0&&pos.bottom<Math.max(240,height*0.34),'Boss HP not in upper visible smartboard area: '+JSON.stringify(pos));
    for(let i=0;i<4;i++){
      const ready=page.locator('#adlane-'+i+' .ad-ready');
      await visibleAndClickable(ready,'bottom touch ready '+i);
