@@ -1269,7 +1269,7 @@ body.multi-active .ad-boss-subrow .ad-status-message{margin:0!important;flex:0 1
  body.multi-active .ad-arena:has(.ad-topstatus-boss) .ad-current-name{font-size:clamp(24px,4.6vh,44px);margin:0}
  body.multi-active .ad-arena:has(.ad-topstatus-boss) .ad-stage{margin-top:4px;padding:3px 8px;min-height:38px}
 }
-body.multi-active .ad-arena:has(.ad-topstatus-boss) .ad-countdown{top:56%;transform:translate(-50%,-50%);font-size:clamp(150px,24vh,300px);line-height:1;text-shadow:0 8px 0 #fff,0 0 40px #fff,0 0 80px #fff}
+
 @media(max-height:760px) and (min-width:720px){
  body.multi-active .ad-boss-hud{grid-template-columns:auto auto minmax(70px,1fr) auto}
  body.multi-active .ad-boss-hud .ad-boss-need{grid-column:2 / 4}
@@ -2771,6 +2771,8 @@ function adNext(){
 }
 function adReady(i){if(view!=='multi'||phase!=='ready')return;const l=adventure.lanes[i];if(!l?.turnName)return;l.ready=!l.ready;
  if(adActiveLanes().every(x=>x.ready)){
+  // 57.1: 보스전은 시작 카운트다운 없이 모두 준비되면 바로 시작
+  if(kind==='boss'){clearInterval(readyCountdown);phase='play';render();return}
   countdownValue=3;phase='countdown';render();clearInterval(readyCountdown);
   readyCountdown=setInterval(()=>{if(phase!=='countdown'){clearInterval(readyCountdown);return}countdownValue--;
    if(countdownValue<=0){clearInterval(readyCountdown);phase='play'}render();},850);
