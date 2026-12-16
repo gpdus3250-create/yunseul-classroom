@@ -1317,6 +1317,14 @@ body.multi-active .ad-boss-hud.is-bonus{outline:4px solid #ffd25e;outline-offset
 .ad-podium-team b{font-size:30px}.ad-podium-team.r1 b{font-size:38px}
 .ad-podium-team em{font-style:normal;font-weight:1000;font-size:26px;color:#3b2f7a}
 .ad-podium-team small{font-size:15px;color:#8a6a00;font-weight:800}
+
+@media(max-height:760px){
+ body.multi-active .ad-teamline{grid-template-columns:auto minmax(0,1fr) auto!important;grid-template-rows:auto;column-gap:8px}
+ body.multi-active .ad-teamline .ad-teamhead{grid-column:1;grid-row:1}
+ body.multi-active .ad-teamline .ad-team-members-small{grid-column:2;grid-row:1;font-size:12px!important;line-height:1.25}
+ body.multi-active .ad-teamline .ad-teamcount{grid-column:3;grid-row:1}
+ body.multi-active .ad-arena:has(.ad-topstatus-boss) .ad-current-name{font-size:clamp(24px,5.2vh,36px);margin:0}
+}
 </style></head><body><div class="shell"><header class="header"><div><div class="brand">🏰 받아쓰기 왕국 <span style="font-size:.48em" aria-label="현재 버전 59.0">59.0</span></div><div class="muted">1학년 2학기 · 1~14급 · 140문항 · 윤슬초등학교 학생만을 위한 학습사이트입니다.</div></div><div class="row"><button class="pill" onclick="showVoiceSettings()">✨ 목소리 미리 듣기</button><button class="pill" id="big" onclick="toggleBoard()">📺 전자칠판 크게</button><button class="pill" onclick="toggleFull()">⛶ 전체 화면</button></div></header><nav class="nav" id="tabs"><button class="tab active" data-v="practice">🐰 연습 게임</button><button class="tab" data-v="board">📺 함께 받아쓰기</button><button class="tab" data-v="multi">🎮 받아쓰기 게임</button><button class="tab" data-v="exam">🎤 복습시험 만들기</button><button class="tab" data-v="reading">📖 다 함께 읽기</button><button class="tab" data-v="teacher">⚙️ 선생님 관리</button></nav><main id="app"></main><div class="footer">학생 이름은 1~6반별로 이 브라우저에 보관됩니다. 개별 학생 점수·오답 기록은 누적 저장하지 않습니다. 공용 기기에서는 이름 관리에 주의하세요.</div></div>
 
 <div class="voice-modal" id="voiceModal" role="dialog" aria-modal="true" aria-label="받아쓰기 음성 설정">
