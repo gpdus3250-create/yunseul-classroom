@@ -1,6 +1,12 @@
 {
   "candidates": [
     {
+      "title": "1학년 12월 21일 - 12월 25일(19주)",
+      "href": "#contents",
+      "onclick": "javascript:goView('317890','317890','34441150', '0', 'null', 'W', '1', 'N', '')",
+      "row_onclick": ""
+    },
+    {
       "title": "1학년 12월 14일 - 12월 18일(18주)",
       "href": "#contents",
       "onclick": "javascript:goView('317890','317890','34426156', '0', 'null', 'W', '1', 'N', '')",
@@ -17,15 +23,14 @@
       "href": "#contents",
       "onclick": "javascript:goView('317890','317890','34382082', '0', 'null', 'W', '1', 'N', '')",
       "row_onclick": ""
-    },
-    {
-      "title": "1학년 11월 23일 - 11월 27일(15주)",
-      "href": "#contents",
-      "onclick": "javascript:goView('317890','317890','34360754', '0', 'null', 'W', '1', 'N', '')",
-      "row_onclick": ""
     }
   ],
   "parsed_posts": [
+    {
+      "week": "2026-12-21",
+      "title": "1학년 12월 21일 - 12월 25일(19주)",
+      "source_url": "https://yunseul.icees.kr/boardCnts/updateCnt.do?action=view&boardID=317890&boardSeq=34441150&lev=0&m=020901&viewBoardID=317890"
+    },
     {
       "week": "2026-12-14",
       "title": "1학년 12월 14일 - 12월 18일(18주)",
@@ -40,11 +45,6 @@
       "week": "2026-11-30",
       "title": "1학년 11월 30일 - 12월 4일(16주)",
       "source_url": "https://yunseul.icees.kr/boardCnts/updateCnt.do?action=view&boardID=317890&boardSeq=34382082&lev=0&m=020901&viewBoardID=317890"
-    },
-    {
-      "week": "2026-11-23",
-      "title": "1학년 11월 23일 - 11월 27일(15주)",
-      "source_url": "https://yunseul.icees.kr/boardCnts/updateCnt.do?action=view&boardID=317890&boardSeq=34360754&lev=0&m=020901&viewBoardID=317890"
     }
   ],
   "total_linked_posts": 10
