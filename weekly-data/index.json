@@ -1,8 +1,80 @@
 {
   "status": "ok",
-  "checked_at": "2026-12-31T22:58:31.591861+00:00",
+  "checked_at": "2027-01-01T04:42:23.789380+00:00",
   "board_url": "https://yunseul.icees.kr/boardCnts/list.do?boardID=317890&m=020901&s=yunseul",
   "items": [
+    {
+      "week": "2027-12-27",
+      "title": "1학년 12월 28일 - 12월 31일(20주)",
+      "source_url": "https://yunseul.icees.kr/boardCnts/updateCnt.do?action=view&boardID=317890&boardSeq=34459152&lev=0&m=020901&viewBoardID=317890",
+      "preview_url": "weekly-data/2027-12-27/original.pdf",
+      "preview_type": "pdf",
+      "filename": "original.pdf",
+      "note": null
+    },
+    {
+      "week": "2027-12-20",
+      "title": "1학년 12월 21일 - 12월 25일(19주)",
+      "source_url": "https://yunseul.icees.kr/boardCnts/updateCnt.do?action=view&boardID=317890&boardSeq=34441150&lev=0&m=020901&viewBoardID=317890",
+      "preview_url": "weekly-data/2027-12-20/original.pdf",
+      "preview_type": "pdf",
+      "filename": "original.pdf",
+      "note": null
+    },
+    {
+      "week": "2027-12-13",
+      "title": "1학년 12월 14일 - 12월 18일(18주)",
+      "source_url": "https://yunseul.icees.kr/boardCnts/updateCnt.do?action=view&boardID=317890&boardSeq=34426156&lev=0&m=020901&viewBoardID=317890",
+      "preview_url": "weekly-data/2027-12-13/original.pdf",
+      "preview_type": "pdf",
+      "filename": "original.pdf",
+      "note": null
+    },
+    {
+      "week": "2027-12-06",
+      "title": "1학년 12월 7일 - 12월 11일(17주)",
+      "source_url": "https://yunseul.icees.kr/boardCnts/updateCnt.do?action=view&boardID=317890&boardSeq=34405870&lev=0&m=020901&viewBoardID=317890",
+      "preview_url": "weekly-data/2027-12-06/original.pdf",
+      "preview_type": "pdf",
+      "filename": "original.pdf",
+      "note": null
+    },
+    {
+      "week": "2027-11-29",
+      "title": "1학년 11월 30일 - 12월 4일(16주)",
+      "source_url": "https://yunseul.icees.kr/boardCnts/updateCnt.do?action=view&boardID=317890&boardSeq=34382082&lev=0&m=020901&viewBoardID=317890",
+      "preview_url": "weekly-data/2027-11-29/original.pdf",
+      "preview_type": "pdf",
+      "filename": "original.pdf",
+      "note": null
+    },
+    {
+      "week": "2027-11-22",
+      "title": "1학년 11월 23일 - 11월 27일(15주)",
+      "source_url": "https://yunseul.icees.kr/boardCnts/updateCnt.do?action=view&boardID=317890&boardSeq=34360754&lev=0&m=020901&viewBoardID=317890",
+      "preview_url": "weekly-data/2027-11-22/original.pdf",
+      "preview_type": "pdf",
+      "filename": "original.pdf",
+      "note": null
+    },
+    {
+      "week": "2027-11-15",
+      "title": "1학년 11월 16일 – 11월 20일(14주)",
+      "source_url": "https://yunseul.icees.kr/boardCnts/updateCnt.do?action=view&boardID=317890&boardSeq=34342332&lev=0&m=020901&viewBoardID=317890",
+      "preview_url": "weekly-data/2027-11-15/original.pdf",
+      "preview_type": "pdf",
+      "filename": "original.pdf",
+      "note": null
+    },
+    {
+      "week": "2027-11-08",
+      "title": "1학년 11월 9일 – 11월 13일(13주)",
+      "source_url": "https://yunseul.icees.kr/boardCnts/updateCnt.do?action=view&boardID=317890&boardSeq=34317796&lev=0&m=020901&viewBoardID=317890",
+      "preview_url": "weekly-data/2027-11-08/original.pdf",
+      "preview_type": "pdf",
+      "filename": "original.pdf",
+      "note": null
+    },
     {
       "week": "2026-12-28",
       "title": "1학년 12월 28일 - 12월 31일(20주)",
@@ -35,78 +107,6 @@
       "title": "1학년 12월 7일 - 12월 11일(17주)",
       "source_url": "https://yunseul.icees.kr/boardCnts/updateCnt.do?action=view&boardID=317890&boardSeq=34405870&lev=0&m=020901&viewBoardID=317890",
       "preview_url": "weekly-data/2026-12-07/original.pdf",
-      "preview_type": "pdf",
-      "filename": "original.pdf",
-      "note": null
-    },
-    {
-      "week": "2026-11-30",
-      "title": "1학년 11월 30일 - 12월 4일(16주)",
-      "source_url": "https://yunseul.icees.kr/boardCnts/updateCnt.do?action=view&boardID=317890&boardSeq=34382082&lev=0&m=020901&viewBoardID=317890",
-      "preview_url": "weekly-data/2026-11-30/original.pdf",
-      "preview_type": "pdf",
-      "filename": "original.pdf",
-      "note": null
-    },
-    {
-      "week": "2026-11-23",
-      "title": "1학년 11월 23일 - 11월 27일(15주)",
-      "source_url": "https://yunseul.icees.kr/boardCnts/updateCnt.do?action=view&boardID=317890&boardSeq=34360754&lev=0&m=020901&viewBoardID=317890",
-      "preview_url": "weekly-data/2026-11-23/original.pdf",
-      "preview_type": "pdf",
-      "filename": "original.pdf",
-      "note": null
-    },
-    {
-      "week": "2026-11-16",
-      "title": "1학년 11월 16일 – 11월 20일(14주)",
-      "source_url": "https://yunseul.icees.kr/boardCnts/updateCnt.do?action=view&boardID=317890&boardSeq=34342332&lev=0&m=020901&viewBoardID=317890",
-      "preview_url": "weekly-data/2026-11-16/original.pdf",
-      "preview_type": "pdf",
-      "filename": "original.pdf",
-      "note": null
-    },
-    {
-      "week": "2026-11-09",
-      "title": "1학년 11월 9일 – 11월 13일(13주)",
-      "source_url": "https://yunseul.icees.kr/boardCnts/updateCnt.do?action=view&boardID=317890&boardSeq=34317796&lev=0&m=020901&viewBoardID=317890",
-      "preview_url": "weekly-data/2026-11-09/original.pdf",
-      "preview_type": "pdf",
-      "filename": "original.pdf",
-      "note": null
-    },
-    {
-      "week": "2026-11-02",
-      "title": "1학년 11월 2일 – 11월 6일(12주)",
-      "source_url": "https://yunseul.icees.kr/boardCnts/updateCnt.do?action=view&boardID=317890&boardSeq=34300050&lev=0&m=020901&viewBoardID=317890",
-      "preview_url": "weekly-data/2026-11-02/original.pdf",
-      "preview_type": "pdf",
-      "filename": "original.pdf",
-      "note": null
-    },
-    {
-      "week": "2026-10-26",
-      "title": "1학년 10월 26일 – 10월 30일(11주)",
-      "source_url": "https://yunseul.icees.kr/boardCnts/updateCnt.do?action=view&boardID=317890&boardSeq=34275698&lev=0&m=020901&viewBoardID=317890",
-      "preview_url": "weekly-data/2026-10-26/original.pdf",
-      "preview_type": "pdf",
-      "filename": "original.pdf",
-      "note": null
-    },
-    {
-      "week": "2026-10-19",
-      "title": "1학년 10월 19일 – 10월 23일(10주)",
-      "source_url": "https://yunseul.icees.kr/boardCnts/updateCnt.do?action=view&boardID=317890&boardSeq=34250490&lev=0&m=020901&viewBoardID=317890",
-      "preview_url": "weekly-data/2026-10-19/original.pdf",
-      "preview_type": "pdf",
-      "filename": "original.pdf",
-      "note": null
-    },
-    {
-      "week": "2026-10-12",
-      "title": "1학년 10월 12일 – 10월 16일(9주)",
-      "source_url": "https://yunseul.icees.kr/boardCnts/updateCnt.do?action=view&boardID=317890&boardSeq=34223926&lev=0&m=020901&viewBoardID=317890",
-      "preview_url": "weekly-data/2026-10-12/original.pdf",
       "preview_type": "pdf",
       "filename": "original.pdf",
       "note": null

@@ -1,12 +1,12 @@
 {
   "version": 1,
-  "generated_at": "2026-12-31T22:58:34.092683+00:00",
+  "generated_at": "2027-01-01T04:42:39.341430+00:00",
   "method": "literal_pdf_text_matching",
   "description": "학습안내의 표현을 확인한 뒤 기존 활동으로 연결하는 규칙 기반 추천. 교과서 원문 또는 성취기준 검증이 아닙니다.",
   "weeks": {
-    "2026-12-28": {
+    "2027-12-27": {
       "status": "ok",
-      "source_pdf": "weekly-data/2026-12-28/original.pdf",
+      "source_pdf": "weekly-data/2027-12-27/original.pdf",
       "recommendations": [
         {
           "id": "story-ours",
@@ -79,9 +79,9 @@
       "message": null,
       "source_title": "1학년 12월 28일 - 12월 31일(20주)"
     },
-    "2026-12-21": {
+    "2027-12-20": {
       "status": "ok",
-      "source_pdf": "weekly-data/2026-12-21/original.pdf",
+      "source_pdf": "weekly-data/2027-12-20/original.pdf",
       "recommendations": [
         {
           "id": "story-self",
@@ -200,9 +200,9 @@
       "message": null,
       "source_title": "1학년 12월 21일 - 12월 25일(19주)"
     },
-    "2026-12-14": {
+    "2027-12-13": {
       "status": "ok",
-      "source_pdf": "weekly-data/2026-12-14/original.pdf",
+      "source_pdf": "weekly-data/2027-12-13/original.pdf",
       "recommendations": [
         {
           "id": "math-calculation",
@@ -256,16 +256,16 @@
       "message": null,
       "source_title": "1학년 12월 14일 - 12월 18일(18주)"
     },
-    "2026-12-07": {
+    "2027-12-06": {
       "status": "ok",
-      "source_pdf": "weekly-data/2026-12-07/original.pdf",
+      "source_pdf": "weekly-data/2027-12-06/original.pdf",
       "recommendations": [],
       "message": null,
       "source_title": "1학년 12월 7일 - 12월 11일(17주)"
     },
-    "2026-11-30": {
+    "2027-11-29": {
       "status": "ok",
-      "source_pdf": "weekly-data/2026-11-30/original.pdf",
+      "source_pdf": "weekly-data/2027-11-29/original.pdf",
       "recommendations": [
         {
           "id": "math-pattern",
@@ -324,9 +324,9 @@
       "message": null,
       "source_title": "1학년 11월 30일 - 12월 4일(16주)"
     },
-    "2026-11-23": {
+    "2027-11-22": {
       "status": "ok",
-      "source_pdf": "weekly-data/2026-11-23/original.pdf",
+      "source_pdf": "weekly-data/2027-11-22/original.pdf",
       "recommendations": [
         {
           "id": "imagine-playclass",
@@ -1238,40 +1238,33 @@
       "message": null,
       "source_title": "1학년 11월 23일 - 11월 27일(15주)"
     },
-    "2026-11-16": {
+    "2027-11-15": {
       "status": "ok",
-      "source_pdf": "weekly-data/2026-11-16/original.pdf",
+      "source_pdf": "weekly-data/2027-11-15/original.pdf",
       "recommendations": [],
       "message": null,
       "source_title": "1학년 11월 16일 – 11월 20일(14주)"
     },
-    "2026-11-09": {
+    "2027-11-08": {
       "status": "ok",
-      "source_pdf": "weekly-data/2026-11-09/original.pdf",
+      "source_pdf": "weekly-data/2027-11-08/original.pdf",
       "recommendations": [],
       "message": null,
       "source_title": "1학년 11월 9일 – 11월 13일(13주)"
     },
-    "2026-11-02": {
+    "2026-12-28": {
       "status": "ok",
-      "source_pdf": "weekly-data/2026-11-02/original.pdf",
-      "recommendations": [],
-      "message": null,
-      "source_title": "1학년 11월 2일 – 11월 6일(12주)"
-    },
-    "2026-10-26": {
-      "status": "ok",
-      "source_pdf": "weekly-data/2026-10-26/original.pdf",
+      "source_pdf": "weekly-data/2026-12-28/original.pdf",
       "recommendations": [
         {
-          "id": "imagine-playclass",
-          "subject": "상상",
-          "book": "상상 1-2",
-          "strand": "즐",
-          "topic": "놀이 수업 만들기",
-          "icon": "🎲",
+          "id": "story-ours",
+          "subject": "이야기",
+          "book": "이야기 1-2",
+          "strand": "슬",
+          "topic": "지금 여기 우리 이야기",
+          "icon": "🤝",
           "evidence": [
-            "놀이 수업 만들기"
+            "지금 여기 우리 이"
           ],
           "source_page": 1,
           "why": "주간학습안내에서 확인한 통합교과 주제와 연결된 창작·놀이 활동이에요.",
@@ -1281,146 +1274,135 @@
               "label": "🖨️ 활동지 출력"
             }
           ],
-          "headline": "우리 반 놀이 발명대회",
-          "hook": "우리가 직접 정한 규칙으로 새 놀이를 만들어 보자!",
+          "headline": "우리 반 릴레이 이야기 공방",
+          "hook": "한 사람의 이야기를 더해 우리 모둠만의 공동 이야기를 만들어요.",
           "minutes": 35,
           "materials": [
-            "종이",
+            "활동지",
             "연필",
-            "색테이프 또는 종이공(선택)"
+            "색연필"
           ],
           "steps": [
             [
               "5분",
-              "놀이 회의",
-              "이미 알고 있는 놀이를 떠올리고 가장 재미있는 점을 말해요."
-            ],
-            [
-              "10분",
-              "규칙 3개 만들기",
-              "언제 시작하고, 어떻게 움직이고, 언제 끝나는지 정해요."
+              "시작 문장",
+              "‘우리 반에 작은 문이 생겼어요.’ 같은 첫 문장을 정해요."
             ],
             [
               "15분",
-              "시범 플레이",
-              "두 명 이상이 직접 해 보고 어려운 규칙을 바꿔요."
+              "릴레이 이어 쓰기",
+              "차례대로 한 문장 또는 그림 하나씩 보태요."
+            ],
+            [
+              "10분",
+              "이야기 순서 정리",
+              "처음-가운데-끝을 나눠서 함께 읽어요."
             ],
             [
               "5분",
-              "놀이 소개",
-              "놀이 이름·규칙·안전 약속을 짧게 발표해요."
+              "이야기 전시",
+              "모둠이 만든 제목을 붙이고 다른 모둠의 이야기를 감상해요."
             ]
           ],
-          "teacher_tip": "승패보다는 모두 참여 가능한 규칙을 만드는 데 집중해요.",
-          "support": "규칙 문장은 ‘○○하면 ○○해요.’ 틀을 제시하고, 말로 설명해도 인정해요.",
+          "teacher_tip": "학생 실명이나 개인 사연을 공개사이트에 입력하지 말고 종이 활동으로 운영해요.",
+          "support": "쓰기 어려운 학생은 마지막 장면을 그림으로 완성할 수 있어요.",
           "sheet": {
-            "type": "rules",
-            "title": "우리 반 새 놀이 만들기",
-            "prompt": "친구들과 즐길 수 있는 새로운 놀이를 만들어 보세요.",
+            "type": "story",
+            "title": "우리의 릴레이 이야기",
+            "prompt": "친구들의 아이디어를 이어 하나의 이야기를 만들어 보세요.",
             "lines": [
-              "놀이 이름",
-              "필요한 준비물",
-              "규칙 1",
-              "규칙 2",
-              "안전 약속"
+              "이야기 제목",
+              "처음에는",
+              "그런데",
+              "마지막에는"
             ]
           },
           "spark": [
-            "한 손만 사용하는 놀이를 만든다면?",
-            "아무도 탈락하지 않는 놀이를 만든다면?",
-            "친구와 협력해야 성공하는 놀이를 만든다면?"
-          ]
-        },
-        {
-          "id": "imagine-safe",
-          "subject": "상상",
-          "book": "상상 1-2",
-          "strand": "바",
-          "topic": "안전 수업 만들기",
-          "icon": "🕵️",
-          "evidence": [
-            "안전 수업 만들기"
-          ],
-          "source_page": 1,
-          "why": "주간학습안내에서 확인한 통합교과 주제와 연결된 창작·놀이 활동이에요.",
-          "actions": [
-            {
-              "id": "lesson-print",
-              "label": "🖨️ 활동지 출력"
-            }
-          ],
-          "headline": "안전 탐정단: 위험을 찾아라!",
-          "hook": "우리 놀이에서 위험할 수 있는 순간을 찾고 안전 약속을 만들어 보자.",
-          "minutes": 35,
-          "materials": [
-            "색연필",
-            "활동지",
-            "교실·운동장 사진(선택)"
-          ],
-          "steps": [
-            [
-              "5분",
-              "사건 열기",
-              "‘그네 옆으로 갑자기 뛰어가면?’ 같은 상황을 들어요."
-            ],
-            [
-              "10분",
-              "탐정 활동",
-              "교실·운동장·놀이터 중 한 장소에서 조심할 행동을 찾아요."
-            ],
-            [
-              "10분",
-              "안전 약속 카드",
-              "위험 행동과 바꿔 할 안전 행동을 짝지어요."
-            ],
-            [
-              "10분",
-              "안전 방송",
-              "각자 만든 안전 문장을 친구들에게 알려요."
-            ]
-          ],
-          "teacher_tip": "실제 위험한 장면을 재연시키지 않고 그림·상황 카드로 안전 행동을 비교해요.",
-          "support": "안전 문장은 ‘○○할 때는 ○○해요.’ 틀로 표현할 수 있어요.",
-          "sheet": {
-            "type": "safe",
-            "title": "안전 탐정단 임무 기록지",
-            "prompt": "위험할 수 있는 행동을 찾고 더 안전한 방법을 그려 보세요.",
-            "lines": [
-              "위험한 행동은",
-              "안전하게 바꾸면",
-              "친구에게 알려 줄 약속은"
-            ]
-          },
-          "spark": [
-            "미끄러운 바닥을 만났다면?",
-            "친구가 너무 빨리 뛰고 있다면?",
-            "낯선 물건이 길에 놓여 있다면?"
+            "교실에 작은 문이 열렸다면?",
+            "길을 잃은 별이 우리 반에 왔다면?",
+            "우리 반 책상이 말을 하기 시작했다면?"
           ]
         }
       ],
       "message": null,
-      "source_title": "1학년 10월 26일 – 10월 30일(11주)"
+      "source_title": "1학년 12월 28일 - 12월 31일(20주)"
     },
-    "2026-10-19": {
+    "2026-12-21": {
       "status": "ok",
-      "source_pdf": "weekly-data/2026-10-19/original.pdf",
-      "recommendations": [],
-      "message": null,
-      "source_title": "1학년 10월 19일 – 10월 23일(10주)"
-    },
-    "2026-10-12": {
-      "status": "ok",
-      "source_pdf": "weekly-data/2026-10-12/original.pdf",
+      "source_pdf": "weekly-data/2026-12-21/original.pdf",
       "recommendations": [
+        {
+          "id": "story-self",
+          "subject": "이야기",
+          "book": "이야기 1-2",
+          "strand": "슬",
+          "topic": "지금 여기 나의 이야기",
+          "icon": "🌼",
+          "evidence": [
+            "지금 여기 나의 이"
+          ],
+          "source_page": 1,
+          "why": "주간학습안내에서 확인한 통합교과 주제와 연결된 창작·놀이 활동이에요.",
+          "actions": [
+            {
+              "id": "lesson-print",
+              "label": "🖨️ 활동지 출력"
+            }
+          ],
+          "headline": "나의 오늘, 한 장 그림 지도",
+          "hook": "지금 내 마음과 오늘 있었던 일을 그림과 말로 표현해 보자.",
+          "minutes": 35,
+          "materials": [
+            "활동지",
+            "색연필"
+          ],
+          "steps": [
+            [
+              "5분",
+              "마음 날씨",
+              "오늘의 마음을 날씨 하나로 표현해요."
+            ],
+            [
+              "10분",
+              "기억 찾기",
+              "오늘 가장 기억에 남는 장소나 순간을 떠올려요."
+            ],
+            [
+              "15분",
+              "그림일기 카드",
+              "그림을 그리고 ‘나는 ○○에서 ○○했어요.’를 써요."
+            ],
+            [
+              "5분",
+              "짝 나눔",
+              "친구가 말할 때 끝까지 듣고 한 가지 질문해요."
+            ]
+          ],
+          "teacher_tip": "개인적인 이야기를 모두에게 발표하도록 강요하지 않고 발표 선택권을 줘요.",
+          "support": "문장을 쓰기 어려우면 그림과 단어만 적어도 좋아요.",
+          "sheet": {
+            "type": "story",
+            "title": "지금 여기, 나의 이야기",
+            "prompt": "오늘의 나를 가장 잘 보여 주는 순간을 그려 보세요.",
+            "lines": [
+              "오늘 나의 마음은",
+              "기억에 남는 일은",
+              "나는 이렇게 느꼈어요"
+            ]
+          },
+          "spark": [
+            "오늘 내가 웃었던 순간은?",
+            "학교에서 가장 신기했던 순간은?",
+            "친구에게 고마웠던 일은?"
+          ]
+        },
         {
           "id": "math-calculation",
           "subject": "수학",
           "topic": "덧셈과 뺄셈 연습",
           "icon": "➕",
           "evidence": [
-            "덧셈과 뺄셈 문제 풀기",
-            "덧셈과 뺄셈",
-            "뺄셈 문제 풀기"
+            "덧셈과 뺄셈"
           ],
           "source_page": 1,
           "why": "주간학습안내에 나온 계산 활동과 연결되는 별도 연습 문제예요.",
@@ -1464,7 +1446,70 @@
         }
       ],
       "message": null,
-      "source_title": "1학년 10월 12일 – 10월 16일(9주)"
+      "source_title": "1학년 12월 21일 - 12월 25일(19주)"
+    },
+    "2026-12-14": {
+      "status": "ok",
+      "source_pdf": "weekly-data/2026-12-14/original.pdf",
+      "recommendations": [
+        {
+          "id": "math-calculation",
+          "subject": "수학",
+          "topic": "덧셈과 뺄셈 연습",
+          "icon": "➕",
+          "evidence": [
+            "덧셈과 뺄셈"
+          ],
+          "source_page": 1,
+          "why": "주간학습안내에 나온 계산 활동과 연결되는 별도 연습 문제예요.",
+          "actions": [
+            {
+              "id": "worksheet-math",
+              "label": "📝 덧셈·뺄셈 학습지"
+            }
+          ],
+          "headline": "우리 반 수학 가게",
+          "hook": "물건을 사고팔며 덧셈과 뺄셈을 생활 속에서 써 봐요.",
+          "minutes": 25,
+          "materials": [
+            "숫자 카드",
+            "지우개 또는 종이 물건 카드"
+          ],
+          "steps": [
+            [
+              "5분",
+              "가게 준비",
+              "가짜 물건과 가격을 정해요."
+            ],
+            [
+              "10분",
+              "계산 놀이",
+              "두 물건의 가격을 더하거나 남은 수량을 빼요."
+            ],
+            [
+              "10분",
+              "수학 설명",
+              "내가 어떻게 계산했는지 그림·말로 설명해요."
+            ]
+          ],
+          "teacher_tip": "사용할 수 범위를 학생의 학습 상태에 맞추고 계산 방식은 다양하게 인정해요.",
+          "support": "실물 수 모형으로 먼저 계산해 보게 해요.",
+          "spark": [
+            "사과 3개에 2개가 더 생기면?",
+            "10개 중 4개를 나누어 주면?",
+            "내가 사장이라면 가격을 어떻게 정할까?"
+          ]
+        }
+      ],
+      "message": null,
+      "source_title": "1학년 12월 14일 - 12월 18일(18주)"
+    },
+    "2026-12-07": {
+      "status": "ok",
+      "source_pdf": "weekly-data/2026-12-07/original.pdf",
+      "recommendations": [],
+      "message": null,
+      "source_title": "1학년 12월 7일 - 12월 11일(17주)"
     }
   }
 }
